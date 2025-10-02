@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather App — Unified Mentor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" role="main">
+    <header>
+      <div class="brand" aria-label="App brand">
+        <span class="dot" aria-hidden="true"></span>
+        <h1>Weather App</h1>
+      </div>
+
+      <form id="searchForm" class="controls" autocomplete="off" aria-label="Search weather by city">
+        <div class="field">
+          <span class="icon" aria-hidden="true">🔎</span>
+          <input id="cityInput" name="city" type="text" placeholder="Enter city (e.g., Bengaluru)" aria-label="City name" required />
+        </div>
+        <button id="searchBtn" class="btn" type="submit" aria-label="Fetch weather">Get Weather</button>
+        <button id="unitToggle" class="toggle" type="button" aria-pressed="false" title="Toggle °C / °F">°C</button>
+        <div id="loader" class="loader" role="status" aria-live="polite" aria-label="loading"></div>
+      </form>
+    </header>
+
+    <section class="content">
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="weatherCard" class="card" hidden>
+        <div class="current">
+          <div class="big" aria-hidden="true">
+            <img id="icon" alt="" />
+          </div>
+          <div class="meta">
+            <div class="city" id="cityLabel">—</div>
+            <div class="desc" id="desc">—</div>
+            <div class="metrics">
+              <div class="metric">
+                <div class="label">Temperature</div>
+                <div class="value" id="temp">—</div>
+              </div>
+              <div class="metric">
+                <div class="label">Humidity</div>
+                <div class="value" id="humidity">—</div>
+              </div>
+              <div class="metric">
+                <div class="label">Wind</div>
+                <div class="value" id="wind">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      Built with the <a href="https://openweathermap.org/api" target="_blank" rel="noopener">OpenWeatherMap API</a>.  
+      Tip: try “Mumbai”, “Panaji”, “Delhi”.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
